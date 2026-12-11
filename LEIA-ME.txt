@@ -1,0 +1,27 @@
+COMO SUBIR TUDO NO GITHUB
+=========================
+
+1) REPO CENTRAL (https://github.com/DiegoTrindade1990/central)
+   - Tudo que está neste zip, MENOS o arquivo deploy-workers.yml, vai para o
+     repo central, mantendo as pastas:
+       README.md
+       conecta-tech/ (2 arquivos de pesquisa)
+       agentes/ (README + 1 pasta por departamento)
+       .github/copilot-instructions.md
+   - No site do repo: Add file -> Upload files -> arraste esses arquivos e
+     pastas para a área de upload -> Commit changes.
+
+2) WORKFLOW DE DEPLOY (vai para OUTRO repo)
+   - O arquivo deploy-workers.yml NÃO vai para o central.
+   - Ele vai para o repo PRECATORIO-FACTORY, na branch
+     muse/deploy-automatico-2026-12-10, no caminho
+     .github/workflows/deploy-workers.yml
+   - No GitHub: abra o PRECATORIO-FACTORY, troque para a branch
+     muse/deploy-automatico-2026-12-10, Add file -> Create new file,
+     digite o caminho .github/workflows/deploy-workers.yml, cole o conteúdo
+     do arquivo deploy-workers.yml deste zip e faça Commit.
+
+3) Depois disso, ainda faltam (só o Diego faz):
+   - Criar o token da Cloudflare e os secrets CLOUDFLARE_API_TOKEN e
+     CLOUDFLARE_ACCOUNT_ID no PRECATORIO-FACTORY (Settings -> Secrets).
+   - Primeira execução: Actions -> "Deploy Workers (manual)" -> v10-test.
